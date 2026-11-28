@@ -2981,8 +2981,8 @@ fd02:{comps:[
         [-3,2,'Abschmecken und mit dem Stabmixer kurz aufschäumen.']]}]}]}};
 FDDATA.fd03={comps:[
   {k:'main',opts:[
-   {id:'lachs',n:'Lachs mit knuspriger Haut',e:'🐟',d:'Auf der Haut kross gebraten und innen glasig gegart. Die Haut wird nur knusprig, wenn sie vorher richtig trocken ist.',
-    i:[['Lachsfilet mit Haut (je ca. 180 g)',180,'g'],['Rapsöl',0.5,'EL'],['Salz',0,''],['Pfeffer',0,'']],
+   {id:'lachs',n:'Lachs',nc:1,e:'🐟',d:'Auf der Haut kross gebraten und innen glasig gegart. Die Haut wird nur knusprig, wenn sie vorher richtig trocken ist.',
+    i:[['Lachsfilet mit Haut (je ca. 180 g, alternativ Lachsforelle)',180,'g'],['Rapsöl',0.5,'EL'],['Salz',0,''],['Pfeffer',0,'']],
     st:[[-40,2,'Lachs aus dem Kühlschrank nehmen und die Haut mit Küchenpapier gründlich trocken tupfen.'],
         [-38,24,'Lachs Raumtemperatur annehmen lassen (mindestens 20 Minuten).',1],
         [-12,2,'Rapsöl in einer Pfanne bei mittlerer bis hoher Hitze erhitzen. Den Lachs auf der Hautseite salzen.'],
@@ -2990,17 +2990,7 @@ FDDATA.fd03={comps:[
         [-9,5,'Auf der Haut 5 Minuten braten, bis sie goldbraun und knusprig ist und das Fleisch von unten etwa zu zwei Dritteln hell geworden ist. Hitze bei Bedarf etwas reduzieren.'],
         [-4,1,'Kurz wenden und etwa 30 Sekunden auf der Fleischseite ziehen lassen. Der Kern soll bei ca. 50 °C glasig bleiben.'],
         [-3,2,'Lachs mit der Haut nach oben auf einem Teller kurz ruhen lassen, damit die Haut knusprig bleibt.',1],
-        [-1,1,'Anrichten: Püree auf tiefen Tellern verstreichen, Beurre blanc rundherum angießen, den Lachs mit der Haut nach oben daraufsetzen und die Vinaigrette darübergeben.']]},
-   {id:'forelle',n:'Lachsforelle mit knuspriger Haut',e:'🐟',d:'Etwas zarter und milder als Lachs. Die Filets sind dünner und brauchen auf der Haut etwas weniger Zeit.',
-    i:[['Lachsforellenfilet mit Haut (je ca. 160 g)',160,'g'],['Rapsöl',0.5,'EL'],['Salz',0,''],['Pfeffer',0,'']],
-    st:[[-40,2,'Lachsforelle aus dem Kühlschrank nehmen und die Haut mit Küchenpapier gründlich trocken tupfen.'],
-        [-38,24,'Lachsforelle Raumtemperatur annehmen lassen (mindestens 20 Minuten).',1],
-        [-12,2,'Rapsöl in einer Pfanne bei mittlerer bis hoher Hitze erhitzen. Die Filets auf der Hautseite salzen.'],
-        [-10,1,'Filets mit der Haut nach unten in die Pfanne legen und mit dem Pfannenwender ca. 10 Sekunden andrücken, damit sich die Haut nicht wölbt.'],
-        [-9,4,'Auf der Haut 3–4 Minuten braten, bis sie goldbraun und knusprig ist und das Fleisch von unten etwa zu zwei Dritteln hell geworden ist.'],
-        [-5,1,'Kurz wenden und etwa 20 Sekunden auf der Fleischseite ziehen lassen. Der Kern soll bei ca. 50 °C glasig bleiben.'],
-        [-4,2,'Die Filets mit der Haut nach oben auf einem Teller kurz ruhen lassen, damit die Haut knusprig bleibt.',1],
-        [-1,1,'Anrichten: Püree auf tiefen Tellern verstreichen, Beurre blanc rundherum angießen, die Filets mit der Haut nach oben daraufsetzen und die Vinaigrette darübergeben.']]}]},
+        [-1,1,'Anrichten: Püree auf tiefen Tellern verstreichen, Beurre blanc rundherum angießen, den Lachs mit der Haut nach oben daraufsetzen und die Vinaigrette darübergeben.']]}]},
   {k:'side',opts:[{id:'karfiol',n:'Karfiolpüree',e:'🥦',d:'Weich gedämpfter Karfiol, im Mixer mit Butter zu einem dicken, samtigen Püree gemixt.',
    i:[['Karfiol (Röschen)',250,'g'],['Milch',100,'ml'],['Wasser',50,'ml'],['Butter',15,'g'],['Salz',0,''],['Muskat',0,'']],
    st:[[-48,10,'Vom Karfiol Blätter und Strunk entfernen und den Kopf in kleine Röschen schneiden.'],
@@ -3087,7 +3077,7 @@ Phone.prototype.vFdDetail=function(r,btn,eb,E){FDCUR=r;const s=this.s,sel=fdSel(
    <div class="fd-pane" style="--c:${col}">
     ${C.opts.length>1?`<div class="fd-lbl">${tab==='sauce'?'Wähle deine Sauce':tab==='side'?'Wähle deine Beilage':'Wähle deine Variante'}</div>
     <div class="fd-opts" data-keep="fdo-${tab}">${C.opts.map(x=>{const L=x.st,lead=-Math.min(...L.map(y=>y[0]));return `<button class="fdo ${x.id===o.id?'on':''}" data-a="fdopt" data-k="${tab}" data-v="${x.id}" aria-pressed="${x.id===o.id}"><span class="fdo-c">${x.e}${x.id===o.id?`<i>${ic('check')}</i>`:''}</span><b>${x.n}</b><small>ab ${fdHm(lead)} vorher</small></button>`}).join('')}</div>`:''}
-    <div class="fd-card"><b>${o.n}</b><p>${o.d}</p><span class="fd-when">${ic('clock')}Start ${fdHm(OS[0].a)} vor dem Servieren · ca. ${act} Min aktiv</span></div>
+    ${o.nc?'':`<div class="fd-card"><b>${o.n}</b><p>${o.d}</p><span class="fd-when">${ic('clock')}Start ${fdHm(OS[0].a)} vor dem Servieren · ca. ${act} Min aktiv</span></div>`}
     ${OS.some(x=>x.img)?`<div class="fd-ph">${OS.filter(x=>x.img).map(x=>`<span><img src="${x.img}" alt="" decoding="async"><small>${x.t.split(/[.,–]/)[0]}</small></span>`).join('')}</div>`:''}
     <div class="rz-ing">${fdIngList(o.i,s)}</div>
     ${(()=>{FDOPT={mode:'p',only:tab};const B=fdSteps(r,sel),tot=-Math.min(...B.map(x=>x.a));FDOPT={mode:fdMode(s),only:null};
